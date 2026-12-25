@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mandir Darshan 360</title>
+<meta name="claude:search" content="A website for online darshan of famous Indian temples in real 360-degree photographs. A visitor picks a temple, looks around by dragging, and performs a puja with large buttons: ring the bell, light a diya, offer flowers, pour water, burn incense, do aarti, offer prasad and blow the shankh, with sound. Labels are in Hindi and English with large text for older visitors. Also known as virtual temple tour, online puja, e-darshan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/pannellum.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<div id="home">
+  <header class="masthead">
+    <div class="wrap">
+      <p class="om" aria-hidden="true">ॐ</p>
+      <h1>मंदिर दर्शन 360°</h1>
+      <p class="sub">घर बैठे भारत के प्रसिद्ध मंदिरों के दर्शन और पूजा<br><span lang="en">See India's famous temples in real photos you can look around, and do puja from home</span></p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <ol class="steps" aria-label="कैसे करें / How it works">
+      <li><b>1</b><span>मंदिर चुनें<small lang="en">Choose a temple</small></span></li>
+      <li><b>2</b><span>उंगली घुमाकर चारों ओर देखें<small lang="en">Drag to look all around</small></span></li>
+      <li><b>3</b><span>आरती करें, फूल चढ़ाएं<small lang="en">Do aarti, offer flowers</small></span></li>
+    </ol>
+
+    <h2 class="section-title">मंदिर चुनें <small lang="en">Choose a temple</small></h2>
+    <div id="grid" class="grid"></div>
+
+    <section class="credits">
+      <h2>तस्वीरों के बारे में <small lang="en">About the photos</small></h2>
+      <p lang="en">Every view is a real photograph, not a drawing. The deity pictures are real photographs too. Many temples do not allow cameras inside the inner sanctum, so where no photo of the sanctum exists the picture shows the deity as worshipped in that tradition, and the credit line says what it is. A card marked 360° lets you turn all the way round. A card marked Wide view is a wide real photo that you can look across and zoom into. The puja items (aarti thali, diya, flowers, prasad, bell) are also cut from real photographs.</p>
+      <ul id="creditlist" lang="en"></ul>
+      <p lang="en">Puja item photos from Unsplash: Filza H (marigold), Anna Gru (rose), Madhav (diya), Alessandro Sacchi (aarti lamps), Ashwini Chaudhary (bell), Chandan Parihar (bell icon), Moon Moons (conch), Prchi Palwe (laddoos), Veer Mickey Shah (incense), Shyam Sundar Chandiwala (kalash).</p>
+    </section>
+  </main>
+</div>
+
+<div id="darshan" hidden>
+  <div class="bar">
+    <button id="back" class="barbtn" type="button">←&nbsp;<span>सभी मंदिर<small lang="en">All temples</small></span></button>
+    <div class="where"><strong id="t-hi"></strong><span id="t-en" lang="en"></span></div>
+    <button id="mute" class="barbtn" type="button" aria-pressed="false"><span><span id="mute-ico">ध्वनि चालू</span><small lang="en" id="mute-en">Sound on</small></span></button>
+  </div>
+
+  <div class="stage" id="stage">
+    <div id="pano"></div>
+    <div id="god" hidden><div id="god-bg"></div><img id="god-img" alt=""></div>
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <div class="views" id="views" hidden>
+      <button id="v-god" type="button" aria-pressed="true">भगवान के दर्शन<small lang="en">See the deity</small></button>
+      <button id="v-temple" type="button" aria-pressed="false">मंदिर परिसर<small lang="en">Temple view</small></button>
+    </div>
+
+    <button id="bell" class="bell" type="button" aria-label="घंटी बजाएं / Ring the bell"><img src="items/bell.png" alt="" width="84"></button>
+
+    <button id="left" class="look look-l" type="button" aria-label="बाएं देखें / Look left">◀</button>
+    <button id="right" class="look look-r" type="button" aria-label="दाएं देखें / Look right">▶</button>
+    <div class="zoom">
+      <button id="zin" type="button" aria-label="पास से देखें / Zoom in">+</button>
+      <button id="zout" type="button" aria-label="दूर से देखें / Zoom out">−</button>
+      <button id="face" type="button" aria-label="मंदिर की ओर देखें / Face the temple">◎</button>
+    </div>
+
+    <div id="hint" class="hint">उंगली से घुमाकर चारों ओर देखें<small lang="en">Drag to look around</small></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="loading" class="loading">दर्शन खुल रहे हैं…<small lang="en">Opening the view…</small></div>
+    <a id="credit" class="credit" target="_blank" rel="noopener" lang="en"></a>
+  </div>
+
+  <div class="panel">
+    <button id="full" class="fullpuja" type="button"><span id="full-label">पूरी पूजा करें</span> <small id="full-en" lang="en">Do the full puja</small></button>
+    <div class="acts" id="acts"></div>
+  </div>
+</div>
+
+<script src="vendor/pannellum.js"></script>
+<script src="js/temples.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/puja.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
